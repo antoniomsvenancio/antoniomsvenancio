@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sala de jantar + estar — 5 hipóteses de layout</title>
+<style>
+  :root {
+    --bg: #f6f1e6;
+    --card: #fbfaf6;
+    --ink: #2c2a26;
+    --muted: #6b6258;
+    --accent: #8a6f3d;
+    --line: #d8cdb4;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }
+  header {
+    padding: 48px 24px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  header p { margin: 4px 0; color: var(--muted); font-size: 15px; }
+  .specs {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    margin-top: 18px;
+  }
+  .spec {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .spec strong { color: var(--accent); }
+
+  nav.tabs {
+    position: sticky; top: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 24px;
+    z-index: 10;
+  }
+  nav.tabs ul {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-wrap: wrap; gap: 8px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  nav.tabs a {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13px;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  nav.tabs a:hover {
+    background: var(--accent);
+    color: var(--card);
+    border-color: var(--accent);
+  }
+
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 8px 24px 64px;
+  }
+  section.layout {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    margin: 28px 0;
+    padding: 20px;
+    box-shadow: 0 1px 0 rgba(44, 42, 38, 0.04);
+    scroll-margin-top: 70px;
+  }
+  section.layout h2 {
+    margin: 0 0 4px;
+    font-size: 20px;
+  }
+  section.layout p.subtitle {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  section.layout .svg-wrap {
+    background: #fbfaf6;
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+    padding: 6px;
+    overflow: hidden;
+  }
+  section.layout .svg-wrap object,
+  section.layout .svg-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .download {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .download:hover { text-decoration: underline; }
+
+  @media (min-width: 900px) {
+    nav.tabs ul { gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Sala de jantar + sala de estar</h1>
+  <p>Cinco hipóteses de layout — planta 2D e vista isométrica para cada uma</p>
+  <div class="specs">
+    <span class="spec"><strong>Área:</strong> ~43 m²</span>
+    <span class="spec"><strong>Principal:</strong> 8,70 × 4,99 m</span>
+    <span class="spec"><strong>Nicho:</strong> 1,50 × 2,68 m</span>
+    <span class="spec"><strong>Varanda:</strong> envidraçado ~3 m</span>
+    <span class="spec"><strong>Entrada:</strong> 1,50 m (alcova)</span>
+  </div>
+</header>
+
+<nav class="tabs">
+  <ul>
+    <li><a href="#h1">1 · Clássica</a></li>
+    <li><a href="#h2">2 · Banco corrido</a></li>
+    <li><a href="#h3">3 · Mesa redonda</a></li>
+    <li><a href="#h4">4 · Inverso (jantar à varanda)</a></li>
+    <li><a href="#h5">5 · Três zonas</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <section class="layout" id="h1">
+    <h2>Hipótese 1 — Clássica</h2>
+    <p class="subtitle">Hall + sala de jantar à esquerda · Sala de estar à direita. A base mais segura: mesa rectangular alinhada com o nicho, aparador encastrado, sofá em L virado à varanda.</p>
+    <div class="svg-wrap">
+      <img src="layouts/layout-1-classica.svg" alt="Layout 1 — Clássica: planta 2D e vista isométrica">
+    </div>
+    <a class="download" href="layouts/layout-1-classica.svg" download>↓ Descarregar SVG</a>
+  </section>
+
+  <section class="layout" id="h2">
+    <h2>Hipótese 2 — Banco corrido no nicho</h2>
+    <p class="subtitle">Banqueta integrada no nicho liberta o centro da sala. Sofá grande paralelo à varanda com duas poltronas em frente. A minha favorita em termos de espaço.</p>
+    <div class="svg-wrap">
+      <img src="layouts/layout-2-banco-corrido.svg" alt="Layout 2 — Banco corrido: planta 2D e vista isométrica">
+    </div>
+    <a class="download" href="layouts/layout-2-banco-corrido.svg" download>↓ Descarregar SVG</a>
+  </section>
+
+  <section class="layout" id="h3">
+    <h2>Hipótese 3 — Mesa redonda central</h2>
+    <p class="subtitle">Biblioteca de chão ao tecto no nicho. Sofá modular em L vira costas à zona de jantar criando uma divisória subtil. Circulação 360° à volta da mesa redonda Ø 1,30 m.</p>
+    <div class="svg-wrap">
+      <img src="layouts/layout-3-mesa-redonda.svg" alt="Layout 3 — Mesa redonda central: planta 2D e vista isométrica">
+    </div>
+    <a class="download" href="layouts/layout-3-mesa-redonda.svg" download>↓ Descarregar SVG</a>
+  </section>
+
+  <section class="layout" id="h4">
+    <h2>Hipótese 4 — Inverso: jantar junto à varanda</h2>
+    <p class="subtitle">Improvisação que inverte a lógica. Jantares com luz natural directa e acesso ao exterior. Sala de estar mais intimista, sofá em L a abraçar o nicho com biblioteca como cenário.</p>
+    <div class="svg-wrap">
+      <img src="layouts/layout-4-inverso.svg" alt="Layout 4 — Inverso: planta 2D e vista isométrica">
+    </div>
+    <a class="download" href="layouts/layout-4-inverso.svg" download>↓ Descarregar SVG</a>
+  </section>
+
+  <section class="layout" id="h5">
+    <h2>Hipótese 5 — Três zonas (leitura + jantar + estar)</h2>
+    <p class="subtitle">Tira partido máximo dos ~43 m². Canto de leitura à esquerda, mesa oval ao centro, sala de estar à direita. Tapetes diferentes definem cada zona sem necessidade de paredes.</p>
+    <div class="svg-wrap">
+      <img src="layouts/layout-5-tres-zonas.svg" alt="Layout 5 — Três zonas: planta 2D e vista isométrica">
+    </div>
+    <a class="download" href="layouts/layout-5-tres-zonas.svg" download>↓ Descarregar SVG</a>
+  </section>
+
+</main>
+
+<footer>
+  Plantas geradas a partir das dimensões do levantamento. Mobiliário à escala (1 m → 55 px em planta, 42 px em vista isométrica). As paredes na vista 3D estão propositadamente mais baixas (1,4 m) para deixar ver o interior — o pé-direito real é maior.
+</footer>
+
+</body>
+</html>
